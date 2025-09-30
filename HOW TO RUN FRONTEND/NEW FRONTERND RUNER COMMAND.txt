@@ -1,0 +1,26 @@
+PS C:\Users\Kalpak\OneDrive\Desktop\Programming\career-x-suite-main> npm i
+>> 
+
+added 379 packages, and audited 380 packages in 1m
+
+78 packages are looking for funding
+  run `npm fund` for details
+
+3 moderate severity vulnerabilities
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+PS C:\Users\Kalpak\OneDrive\Desktop\Programming\career-x-suite-main> npm run dev
+>>
+
+> vite_react_shadcn_ts@0.0.0 dev
+> vite
+
+
+  VITE v5.4.19  ready in 1922 ms
+
+  ➜  Local:   http://localhost:8080/
+  ➜  Network: http://192.168.58.94:8080/
+  ➜  press h + enter to show help
