@@ -1,0 +1,320 @@
+Perfect! Here’s your full CareerX Lovable.io prompt rewritten with dynamic stats behavior, ready to copy-paste:
+
+🎯 Lovable.io Prompt – CareerX (Pro Landing Page Version, Dynamic Stats)
+
+Prompt:
+
+Build a modern, professional, Netflix-style frontend for a project called CareerX – AI Career Readiness Platform using React + TailwindCSS.
+
+Design & Style
+
+Full dark theme (black background, white text, Netflix red #E50914 accents)
+
+Minimal, premium, startup-like look
+
+Professional CareerX logo (bold text + glowing red “X”) in navbar
+
+Animations everywhere:
+
+Hero text + buttons fade-in
+
+Cards + sections slide/fade on scroll
+
+Buttons glow red on hover
+
+Smooth page transitions with slide + opacity effects
+
+Animated counters for statistics
+
+Fully mobile-responsive and polished for all screen sizes
+
+Pages & Components
+1. Landing Page
+
+Fullscreen Hero Section
+
+Title: CareerX (big, bold, white, fade-in)
+
+Tagline: “🚀 Launch Your Career with AI-Powered Precision”
+
+Primary Button: “Get Started” (glowing red hover + slight bounce)
+
+Professional Tools Section (5–6 feature cards in a grid)
+
+Resume Analyzer – Upload resume → get instant score
+
+Skill Gap Detector – Shows missing skills & learning plan
+
+Mock Interview – AI asks interview questions & scores answers
+
+Job Tracker – Track applied jobs & status visually
+
+Company Insights – Explore TCS, Infosys, Wipro, Microsoft hiring process
+
+Career Blog – Latest job trends, tips, interview experiences
+
+Stats Section (Dynamic)
+
+Before user action: show placeholders / zeros
+
+Resumes Analyzed: 0
+
+Interview Questions Attempted: 0
+
+Companies Listed: 0
+
+Active Users: 0
+
+After user uploads / completes tools: dynamically update stats with animated counters
+
+Preview Section
+
+Carousel of company logos (TCS, Infosys, Capgemini, Microsoft)
+
+Text: “We analyze real hiring trends from top companies”
+
+Testimonials Section
+
+3 glowing cards with user feedback:
+
+“CareerX helped me land my first job at Infosys!”
+
+“The Skill Gap Detector showed me exactly what to study.”
+
+“Mock Interview practice made me confident and prepared.”
+
+Footer
+
+Black background, gray text
+
+“Built by Kalpak Manwar”
+
+📧 kalpakm11@gmail.com
+ | 📱 +91 87673 09198
+
+2. Auth Pages (Login & Signup)
+
+Stylish dark card with slide-in animation
+
+Input fields glow slightly on focus
+
+Red call-to-action button with hover pulse
+
+Tagline below form: “Exclusive Project by Kalpak Manwar”
+
+3. Student Dashboard
+
+Sidebar: Dashboard, Resume Analyzer, Skill Gap, Mock Interview, Company Insights, Profile
+
+Dynamic Widgets:
+
+Resume Score → updates after uploading resume
+
+Skill Gaps → shows missing skills after analysis
+
+Interview Progress → updates after completing mock interview
+
+Job Tracker → updates as user adds or applies for jobs
+
+Dark theme charts & cards with hover animations
+
+4. Resume Analyzer Page
+
+Drag & drop upload box with pulsing red border
+
+Button: “Analyze Resume” (glow + scale on hover)
+
+Results slide-up with Resume Score + AI Suggestions
+
+Button: “See Recommended Companies” → Opens Company Insights
+
+Updates dashboard stats dynamically
+
+5. Skill Gap Page
+
+Missing skills as glowing tags
+
+“Add to Learning Plan” button
+
+Button: “Companies Hiring for These Skills” → Opens Company Insights
+
+Updates dashboard stats dynamically
+
+6. Mock Interview Page
+
+Choose topic → Start → Animated Q&A cards
+
+End screen shows animated score chart
+
+Button: “View Company-Wise Interview Patterns”
+
+Updates dashboard stats dynamically
+
+7. Company Insights Page
+
+Company cards with logos, hiring process, open roles, required skills
+
+Search & filter functionality
+
+8. Profile Page
+
+User info card + edit button
+
+“Download My Journey Report” (animated button)
+
+API Integration
+
+Placeholder APIs: /auth, /resume, /skills, /interview, /companies, /jobs
+
+Animated loaders & toast notifications
+
+All stats/cards react to actual user data, not pre-filled values
+
+Extra Touch
+
+About Modal with project description
+
+Contact info visible on all pages
+
+Smooth transitions, professional SaaS feel
+
+✅ Effect:
+
+Dashboard and landing page look live and professional
+
+Stats and widgets update dynamically only after user action
+
+Recruiters see CareerX as a real, interactive SaaS product
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I'll create a stunning Netflix-style AI Career Readiness Platform called CareerX! This will be a premium, dark-themed SaaS with beautiful animations and professional polish.
+
+Let me start by building the design system with Netflix red accents, then create all the pages and components with smooth animations.
+
+Show all
+19 edits made
+🚀 CareerX - AI Career Readiness Platform is now live!
+
+I've built a stunning Netflix-style career platform with dark theme, red accents, and smooth animations. Here's what's included:
+
+✨ Landing Page: Hero section, feature cards, live stats, testimonials, company showcase 🔐 Auth System: Professional login/signup with slide animations
+📊 Dashboard: Dynamic widgets that update based on user actions 📄 Resume Analyzer: AI scoring with detailed feedback and suggestions 🎯 Skill Gap Tool: Personalized learning plans and missing skills detection 🎤 Mock Interview: Interactive Q&A with scoring and company-specific insights 🏢 Company Insights: TCS, Infosys, Microsoft, Wipro hiring patterns and requirements 👤 Profile Management: Complete user profiles with achievements and progress tracking
+
+Key Features:
+
+Netflix red (#E50914) design with beautiful dark theme
+Smooth animations and hover effects throughout
+Professional CareerX logo with glowing red "X"
+Fully responsive mobile design
+SEO optimized with proper meta tags
+Dynamic stats that update after user interactions
+Kalpak Manwar contact info prominently displayed
+The platform looks and feels like a professional SaaS product that would impress recruiters and users alike!
+
+
+Restore
+
+Code
+
+Build CareerX Frontend
+Preview Latest
+
+
+
+
+
+
+
+HOW TO RUN THIS 
+Welcome to your Lovable project
+Project info
+URL: https://lovable.dev/projects/0e8cd374-62e0-40a9-a630-47d871905c5d
+
+How can I edit this code?
+There are several ways of editing your application.
+
+Use Lovable
+
+Simply visit the Lovable Project and start prompting.
+
+Changes made via Lovable will be committed automatically to this repo.
+
+Use your preferred IDE
+
+If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+
+The only requirement is having Node.js & npm installed - install with nvm
+
+Follow these steps:
+
+# Step 1: Clone the repository using the project's Git URL.
+git clone <YOUR_GIT_URL>
+
+# Step 2: Navigate to the project directory.
+cd <YOUR_PROJECT_NAME>
+
+# Step 3: Install the necessary dependencies.
+npm i
+
+# Step 4: Start the development server with auto-reloading and an instant preview.
+npm run dev
+Edit a file directly in GitHub
+
+Navigate to the desired file(s).
+Click the "Edit" button (pencil icon) at the top right of the file view.
+Make your changes and commit the changes.
+Use GitHub Codespaces
+
+Navigate to the main page of your repository.
+Click on the "Code" button (green button) near the top right.
+Select the "Codespaces" tab.
+Click on "New codespace" to launch a new Codespace environment.
+Edit files directly within the Codespace and commit and push your changes once you're done.
+What technologies are used for this project?
+This project is built with:
+
+Vite
+TypeScript
+React
+shadcn-ui
+Tailwind CSS
+How can I deploy this project?
+Simply open Lovable and click on Share -> Publish.
+
+Can I connect a custom domain to my Lovable project?
+Yes, you can!
+
+To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+
+Read more here: Setting up a custom domain

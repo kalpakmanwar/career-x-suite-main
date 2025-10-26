@@ -1,21 +1,26 @@
-// backend/routes/user.js
+/**
+ * User Routes
+ * Handles user profile operations
+ */
+
 const express = require('express');
 const router = express.Router();
-const auth = require('../middleware/auth'); // Import the middleware
-const User = require('../models/User'); // Import the User model
+const { getProfile, updateProfile, deleteAccount } = require('../controllers/userController');
+const { protect } = require('../middleware/auth');
 
-// @route    GET api/user
-// @desc     Get logged-in user's data
-// @access   Private
-router.get('/', auth, async (req, res) => {
-  try {
-    // Find the user by their ID from the authenticated token
-    const user = await User.findById(req.user.id).select('-password'); // -password removes the password from the result
-    res.json(user);
-  } catch (err) {
-    console.error(err.message);
-    res.status(500).send('Server error');
-  }
-});
+// @route   GET /api/user
+// @desc    Get user profile
+// @access  Private
+router.get('/', protect, getProfile);
+
+// @route   PUT /api/user
+// @desc    Update user profile
+// @access  Private
+router.put('/', protect, updateProfile);
+
+// @route   DELETE /api/user
+// @desc    Delete user account
+// @access  Private
+router.delete('/', protect, deleteAccount);
 
 module.exports = router;

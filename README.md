@@ -72,7 +72,7 @@ npm run dev
 
 ### One‑click on Windows
 - Double‑click `start-app.bat` to launch both servers
-- Frontend: `http://localhost:8080` (or next available port)
+- Frontend: `http://localhost:8083` (or next available port)
 - Backend: `http://localhost:3001`
 
 ## Environments & Config

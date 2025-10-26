@@ -1,57 +1,26 @@
-// backend/routes/auth.js
-// backend/routes/auth.js
+/**
+ * Authentication Routes
+ * Handles user registration and login
+ */
+
 const express = require('express');
 const router = express.Router();
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+const { register, login, getMe } = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
 
-// @route   POST api/auth/register
+// @route   POST /api/auth/register
 // @desc    Register a new user
 // @access  Public
-router.post('/register', async (req, res) => {
-    const { name, email, password } = req.body;
-    try {
-        let user = await User.findOne({ email });
-        if (user) {
-            return res.status(400).json({ msg: 'User already exists' });
-        }
-        user = new User({ name, email, password });
-        await user.save();
-        const payload = { user: { id: user.id } };
-        jwt.sign(payload, 'your_jwt_secret', { expiresIn: '1h' }, (err, token) => {
-            if (err) throw err;
-            res.json({ token });
-        });
-    } catch (err) {
-        console.error(err.message);
-        res.status(500).send('Server error');
-    }
-});
+router.post('/register', register);
 
-// @route   POST api/auth/login
-// @desc    Authenticate user & get token
+// @route   POST /api/auth/login
+// @desc    Login user
 // @access  Public
-router.post('/login', async (req, res) => {
-    const { email, password } = req.body;
-    try {
-        let user = await User.findOne({ email });
-        if (!user) {
-            return res.status(400).json({ msg: 'Invalid Credentials' });
-        }
-        const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) {
-            return res.status(400).json({ msg: 'Invalid Credentials' });
-        }
-        const payload = { user: { id: user.id } };
-        jwt.sign(payload, 'your_jwt_secret', { expiresIn: '1h' }, (err, token) => {
-            if (err) throw err;
-            res.json({ token });
-        });
-    } catch (err) {
-        console.error(err.message);
-        res.status(500).send('Server error');
-    }
-});
+router.post('/login', login);
+
+// @route   GET /api/auth/me
+// @desc    Get current logged in user
+// @access  Private
+router.get('/me', protect, getMe);
 
 module.exports = router;

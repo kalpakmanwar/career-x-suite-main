@@ -1,69 +1,107 @@
-// backend/server.js
+/**
+ * CareerX Backend Server
+ * Main Express server with MongoDB connection, routes, and middleware
+ */
+
+require('dotenv').config();
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
+const path = require('path');
+const connectDB = require('./config/db');
+const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// Middleware
-app.use(express.json()); // Allows the server to accept JSON data in the body
-app.use(cors()); // Enables cross-origin resource sharing for your frontend
-
 // Connect to MongoDB
-const mongoURI = 'mongodb://localhost:27017/careerx'; 
-mongoose.connect(mongoURI)
-  .then(() => console.log('MongoDB connected successfully'))
-  .catch(err => {
-    console.error('MongoDB connection error:', err);
-    // Don't exit the process, continue without MongoDB for now
-    console.log('Continuing without MongoDB connection...');
+connectDB();
+
+// Middleware
+app.use(express.json()); // Parse JSON request bodies
+app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
+app.use(cors()); // Enable CORS
+
+// Serve static files from uploads directory
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Health check routes
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'CareerX Backend API is running',
+    version: '1.0.0',
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.get('/api/test', (req, res) => {
+  res.json({
+    success: true,
+    message: 'API is working!',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// API Routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/user', require('./routes/user'));
+app.use('/api/resume', require('./routes/resume'));
+app.use('/api/jobs', require('./routes/jobs'));
+
+// 404 handler for undefined routes - using middleware instead
+app.use((req, res, next) => {
+  res.status(404).json({
+    success: false,
+    error: `Route ${req.originalUrl} not found`
+  });
+});
+
+// Global error handler (must be last)
+app.use(errorHandler);
+
+// Start server
+const server = app.listen(PORT, () => {
+  console.log(`\n🚀 Server running in ${process.env.NODE_ENV || 'development'} mode`);
+  console.log(`📡 API listening on port ${PORT}`);
+  console.log(`🔗 Health check: http://localhost:${PORT}/`);
+  console.log(`🧪 Test endpoint: http://localhost:${PORT}/api/test`);
+  console.log(`📁 Uploads folder: ${path.join(__dirname, 'uploads')}\n`);
+}).on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`❌ Port ${PORT} is already in use`);
+  } else {
+    console.error('❌ Server error:', err);
+  }
+  process.exit(1);
+});
+
+// Graceful shutdown
+const gracefulShutdown = () => {
+  console.log('\n🛑 Shutting down server gracefully...');
+  server.close(() => {
+    console.log('✅ HTTP server closed');
+    process.exit(0);
   });
 
+  // Force close after 10 seconds
+  setTimeout(() => {
+    console.error('⚠️  Forcing shutdown');
+    process.exit(1);
+  }, 10000);
+};
 
+process.on('SIGINT', gracefulShutdown);
+process.on('SIGTERM', gracefulShutdown);
 
-// Simple route to confirm the server is running
-app.get('/', (req, res) => {
-  res.send('CareerX Backend API is running...');
-});
-
-// Test endpoint
-app.get('/api/test', (req, res) => {
-  res.json({ message: 'API is working!', timestamp: new Date() });
-});
-
-// Define API Routes (PASTE THE NEW CODE BLOCK HERE)
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/user', require('./routes/user')); // New route
-app.use('/api/resume', require('./routes/resume')); // New route for resume analysis
-
-
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-  console.log(`API Test endpoint: http://localhost:${PORT}/api/test`);
-  console.log(`Health check: http://localhost:${PORT}/`);
-}).on('error', (err) => {
-  console.error('Server error:', err);
-});
-
-// Keep the server alive
-process.on('SIGINT', () => {
-  console.log('\nShutting down server...');
-  mongoose.connection.close();
-  process.exit(0);
-});
-
+// Handle uncaught exceptions
 process.on('uncaughtException', (err) => {
-  console.error('Uncaught Exception:', err);
-  // Don't exit, just log the error
+  console.error('❌ Uncaught Exception:', err);
+  gracefulShutdown();
 });
 
 process.on('unhandledRejection', (reason, promise) => {
-  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
-  // Don't exit, just log the error
+  console.error('❌ Unhandled Rejection at:', promise, 'reason:', reason);
+  gracefulShutdown();
 });
 
-// Keep server alive with periodic logging
-setInterval(() => {
-  console.log(`[${new Date().toISOString()}] Server is running on port ${PORT}`);
-}, 60000); // Log every minute
+module.exports = app; // Export for testing

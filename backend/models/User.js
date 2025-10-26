@@ -17,7 +17,13 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    minlength: 6
+    minlength: 6,
+    select: false // Don't return password by default
+  },
+  role: {
+    type: String,
+    enum: ['student', 'company', 'admin'],
+    default: 'student'
   },
   profile: {
     phone: String,
