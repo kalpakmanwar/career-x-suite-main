@@ -1,4 +1,5 @@
-const API_BASE_URL = '/api';
+// Use environment variable for API URL in production, fallback to /api for development
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 class ApiService {
   private getAuthHeaders() {

@@ -1,0 +1,42 @@
+services:
+  # Backend API Service
+  - type: web
+    name: careerx-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+    autoDeploy: true
+    
+  # Frontend Static Site
+  - type: web
+    name: careerx-frontend
+    runtime: node
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - fromService:
+          type: web
+          name: careerx-backend
+          envVarKey: RENDER_SERVICE_URL
+          property: host
+        key: VITE_API_URL
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://careerx-backend.onrender.com/api/*
+    autoDeploy: true
+

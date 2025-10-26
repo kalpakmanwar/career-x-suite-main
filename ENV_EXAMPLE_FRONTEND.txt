@@ -1,0 +1,7 @@
+# Frontend Environment Variables
+# Copy this to .env in the root directory
+
+# API Base URL (leave empty for development proxy, set for production)
+# Example for production: https://your-backend-url.onrender.com/api
+VITE_API_URL=
+
